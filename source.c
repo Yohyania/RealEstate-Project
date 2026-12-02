@@ -83,13 +83,13 @@ void inisialisasiTransaksi(ListTransaksi *T) {
     T->first = NULL;
 }
 
-void insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru) {
+bool insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru) {
     addressTransaksi baru, temp;
 
     baru = (addressTransaksi)malloc(sizeof(NodeTransaksi));
     if (baru == NULL) {
         err("Alokasi Memori Gagal");
-        return;
+        return false;
     }
 
     baru->dataTransaksi = dataBaru;
@@ -104,6 +104,7 @@ void insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru) {
         }
         temp->nextTransaksi = baru;
     }
+    return true;
 }
 
 ///////////////////////////////////PARENT//////////////////////////////////////
@@ -362,6 +363,10 @@ void printAllParent(ListParent L) {
 
 addressChild alokasiChild(DataChild dataChild) {
     addressChild C = (addressChild)malloc(sizeof(NodeChild));
+    if (C == NULL) {
+        err("Alokasi Memori Gagal");
+        return NULL;
+    }
     C->dataChild = dataChild;
     C->nextChild = NULL;
     return C;
@@ -373,6 +378,17 @@ addressChild findChild(addressChild C, string nomorProperti) {
     if (strcmp(C->dataChild.nomorProperti, nomorProperti) == 0)
         return C;
     return findChild(C->nextChild, nomorProperti);
+}
+
+// memastikan nomor properti tidak terdaftar di sales lain alias benar benar unik semua
+bool cekPropertiTerdaftar(ListParent L, string nomorProperti){
+    addressParent P;
+    for(P = L.first; P!=NULL; P = P->nextParent){
+        if(findChild(P->firstChild, nomorProperti) != NULL){
+            return true;
+        }
+    }
+    return false;
 }
 
 void insertFirstChild(ListParent *L, string nipSales, DataChild dataBaru) {
@@ -592,8 +608,10 @@ void jualProperti(ListParent *L, string nipSales, string nomorProperti, ListTran
     strcpy(transaksi.nipSales, P->dataParent.NIP);
     strcpy(transaksi.namaSales, P->dataParent.nama);
 
-    P->dataParent.totalPenjualan += C->dataChild.harga;
-    insertTransaksi(T, transaksi);
+    if (!insertTransaksi(T, transaksi)){
+        return;
+    } //buat transaksi yang gagal, biar ga merubah total penjualan sales
+    P->dataParent.totalPenjualan += transaksi.harga;
     deleteAtChild(L, nipSales, nomorProperti);
     suc("Transaksi Berhasil dan Total Penjualan sales telah diperbarui");
 }
@@ -727,7 +745,7 @@ void laporanBelumTerjual(ListParent L, string nipSales, string jenis) {
     C = P->firstChild;
     while (C != NULL) {
         if (strcmpi(C->dataChild.jenis, jenis) == 0) {
-            printf("\n\t[-] %s | %s | Rp %d", C->dataChild.nomorProperti, C->dataChild.alamat, C->dataChild.harga);
+            printf("\n\n\t[-] %s | %s | Rp %d", C->dataChild.nomorProperti, C->dataChild.alamat, C->dataChild.harga);
             jumlah++;
             totalHarga += C->dataChild.harga;
         }
@@ -768,7 +786,7 @@ void laporanJumlahJenis(ListParent L) {
             C = C->nextChild;
         }
 
-        printf("\n\t[-] %s (%s) : Tanah = %d | Rumah = %d | Total = %d", P->dataParent.nama, P->dataParent.NIP, tanah, rumah, tanah + rumah);
+        printf("\n\n\t[-] %s (%s) : Tanah = %d | Rumah = %d | Total = %d", P->dataParent.nama, P->dataParent.NIP, tanah, rumah, tanah + rumah);
 
         totalTanah += tanah;
         totalRumah += rumah;

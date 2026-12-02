@@ -39,7 +39,7 @@ Fitur kurang:
 - Laporan Owner 
 1. Daftar nama sales belum ditampilkan (done)
 2. belum ada laporan properti yang belum terjual berdasarkan jenis untuk sales tertentu (done)
-3. belum ada laporan jumlah properti berdasarkan jenis, yaitu tanah dan rumah (belum)
+3. belum ada laporan jumlah properti berdasarkan jenis, yaitu tanah dan rumah (done)
 4. menu laporan belum masuk ke main.c (done)
 
 - menampilkan data sebelum proses CRUD (done)
@@ -59,4 +59,15 @@ UPDATE:
 4. menu properti done
 5. menu laporan Owner done
 6. jika hanya 1 sales dan akan di hapus maka harus hapus properti dulu atau properti tidak dapat di jual. Properti hanya bisa dipindah jika sales minimal 2
-7. akan tambah menu yang menampilkan terjual saja
+7. akan tambah menu yang menampilkan terjual saja (done)
+
+Pemeriksaan lanjutan:
+1. Periksa hasil alokasi memori pada alokasiChild. Jika malloc gagal, tampilkan pesan dan pastikan fungsi pemanggil tidak menggunakan alamat NULL. (done)
+2. Pastikan nomor properti unik sesuai ketentuan. Pengecekan saat ini perlu dipastikan mencakup semua sales, bukan hanya sales yang sedang dipilih. Periksa juga bentrok nomor properti saat memindahkan properti. (done)
+3. Ganti penggunaan gets dan fflush(stdin) dengan pembacaan input yang aman, misalnya fgets, serta tangani karakter newline dan input yang melebihi kapasitas buffer.
+4. Perketat validasi harga. Hindari atoi karena input seperti "100abc" dapat terbaca sebagai 100. Pastikan seluruh input berupa angka valid dan harga lebih dari nol.
+5. Pastikan transaksi tidak mengubah total penjualan atau menghapus properti jika penyimpanan riwayat transaksi gagal. Fungsi insertTransaksi perlu memberi tahu pemanggil apakah penyimpanan berhasil. (done)
+6. Pastikan sales hanya dihapus setelah pemindahan seluruh propertinya berhasil. Fungsi pindahProperti sebaiknya memberi status berhasil atau gagal agar main dapat menentukan langkah berikutnya.
+7. Uji kasus penting: nomor properti duplikat, harga bukan angka, CRUD sales dan properti, transaksi berhasil atau dibatalkan, laporan saat data kosong, dan pemindahan gagal saat sales dihapus.
+8. Opsional: pisahkan implementasi fungsi properti dan laporan ke properti.c dan laporan.c jika struktur file tersebut diwajibkan. Jika tidak diwajibkan, implementasi yang berada di source.c tetap dapat digunakan.
+

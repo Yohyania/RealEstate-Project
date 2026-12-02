@@ -1,6 +1,12 @@
 #include "header.h"
 
 int main(int argc, char *argv[]) {
+    /*
+    1. Yohana Yania Ega Pramuctntia (250713179)
+    2. Christian Arya Setiawan (250713189)
+    3. Petrus Leonidas Cokrodiharjo (250713182)
+    4. Yosef Kelfian Pambut (250713171)
+    */
     ListParent L;
     ListTransaksi T;
     addressParent salesDicari;
@@ -288,6 +294,10 @@ int main(int argc, char *argv[]) {
                                     batal = true;
                                 } else if (findChild(salesDicari->firstChild, dataProperti.nomorProperti) != NULL) {
                                     err("Nomor Properti Sudah Ada");
+                                    isValid = false;
+                                }
+                                else if(cekPropertiTerdaftar(L, dataProperti.nomorProperti)){
+                                    err("Nomor Properti Sudah Terdaftar di Sales Lain");
                                     isValid = false;
                                 }
                             } while (!isValid);
