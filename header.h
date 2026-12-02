@@ -102,10 +102,11 @@ void printSalesDanProperti(ListParent L);
 
 ////////////////////// Laporan Owner & Transaksi ///////////////////////////////
 bool insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru); // Menambah riwayat penjualan
+bool adaTransaksiSales(ListTransaksi T, string nipSales);       // Mengecek riwayat penjualan milik sales
 void jualProperti(ListParent *L, string nipSales, string nomorProperti, ListTransaksi *T);
 void pindahProperti(ListParent *L, string nipAsal, string nipTujuan);
 void laporanNamaSales(ListParent L);
-void laporanBelumTerjual(ListParent L, string nipSales, string jenis);
+void laporanBelumTerjual(ListParent L, ListTransaksi T, string nipSales, string jenis);
 void laporanJumlahJenis(ListParent L);
 void laporanPropertiTerjual(ListTransaksi T);
 

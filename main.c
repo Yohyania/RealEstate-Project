@@ -688,11 +688,6 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            if (!haveChild(findParent(L, nip))) {
-                                err("Sales Ini Belum Memiliki Properti");
-                                break;
-                            }
-
                             do {
                                 isValid = true;
                                 printf("\tJenis Properti (rumah/tanah, kosongkan untuk batal) : ");
@@ -710,7 +705,7 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            laporanBelumTerjual(L, nip, dataProperti.jenis);
+                            laporanBelumTerjual(L, T, nip, dataProperti.jenis);
                             break;
                         }
                         case 3: {

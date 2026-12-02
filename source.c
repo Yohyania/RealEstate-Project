@@ -107,6 +107,18 @@ bool insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru) {
     return true;
 }
 
+bool adaTransaksiSales(ListTransaksi T, string nipSales) {
+    addressTransaksi Tr;
+
+    Tr = T.first;
+    while (Tr != NULL) {
+        if (strcmp(Tr->dataTransaksi.nipSales, nipSales) == 0)
+            return true;
+        Tr = Tr->nextTransaksi;
+    }
+    return false;
+}
+
 ///////////////////////////////////PARENT//////////////////////////////////////
 bool haveChild(addressParent sales) {
     if (sales == NULL)
@@ -724,7 +736,7 @@ void laporanNamaSales(ListParent L) {
     printf("\n\n\tJumlah Sales : %d\n", countParent(L));
 }
 
-void laporanBelumTerjual(ListParent L, string nipSales, string jenis) {
+void laporanBelumTerjual(ListParent L, ListTransaksi T, string nipSales, string jenis) {
     addressParent P;
     addressChild C;
     int jumlah = 0, totalHarga = 0;
@@ -732,11 +744,6 @@ void laporanBelumTerjual(ListParent L, string nipSales, string jenis) {
     P = findParent(L, nipSales);
     if (P == NULL) {
         err("Data Sales Tidak Ditemukan");
-        return;
-    }
-
-    if (!haveChild(P)) {
-        err("Sales Ini Belum Memiliki Properti");
         return;
     }
 
@@ -752,13 +759,22 @@ void laporanBelumTerjual(ListParent L, string nipSales, string jenis) {
         C = C->nextChild;
     }
 
-    if (jumlah == 0) {
-        printf("\n\tTidak Ada Properti %s yang Belum Terjual\n", jenis);
-        return;
-    }
-
     printf("\n\n\tJumlah Properti %s : %d", jenis, jumlah);
-    printf("\n\tTotal Harga         : Rp %d\n", totalHarga);
+    printf("\n\tTotal Harga         : Rp %d", totalHarga);
+
+    /* Bedakan alasan kosong: belum punya properti, semua sudah terjual,
+       atau punya properti tetapi tidak ada yang berjenis ini */
+    if (jumlah == 0) {
+        if (!haveChild(P)) {
+            if (adaTransaksiSales(T, nipSales))
+                printf("\n\n\t[!] Semua properti sales ini sudah terjual");
+            else
+                printf("\n\n\t[!] Sales ini belum memiliki properti");
+        } else {
+            printf("\n\n\t[!] Tidak ada properti %s yang belum terjual", jenis);
+        }
+    }
+    printf("\n");
 }
 
 void laporanJumlahJenis(ListParent L) {

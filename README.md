@@ -596,12 +596,16 @@ case 4 (menu utama)
  |    |      |
  |    |      +-- 2 -> printSalesDanProperti(L) -> data terupdate
  |    |      |          -> LOOP NIP (kosong? -> batal, findParent NULL? -> error)
- |    |      |          -> if (!haveChild(sales)) -> error, tanpa tanya jenis
  |    |      |          -> LOOP jenis ("rumah"/"tanah", strcmpi)
- |    |      |          -> laporanBelumTerjual(L, nip, jenis)
+ |    |      |          -> laporanBelumTerjual(L, T, nip, jenis)
  |    |      |               -> C = P->firstChild; while (C != NULL)
  |    |      |               -> filter strcmpi(jenis), tampil yang cocok
  |    |      |               -> C = C->nextChild, akumulasi jumlah + total harga
+ |    |      |               -> selalu cetak Jumlah + Total Harga (0 bila kosong)
+ |    |      |               -> jika 0: cek punya child?
+ |    |      |                    -> tidak punya + ada transaksi -> "semua sudah terjual"
+ |    |      |                    -> tidak punya + tanpa transaksi -> "belum punya properti"
+ |    |      |                    -> punya child -> "tidak ada properti <jenis>"
  |    |      |
  |    |      +-- 3 -> laporanJumlahJenis(L)
  |    |      |          -> if (isEmpty(L)) -> error
@@ -627,7 +631,9 @@ case 4 (menu utama)
 ```
 
 Keempat laporan bersifat read-only: tidak mengubah list. Properti yang sudah
-dijual tidak muncul di laporan case 2 karena node-nya dihapus `jualProperti`.
+dijual tidak muncul di laporan case 2 karena node-nya dihapus `jualProperti`,
+tetapi riwayatnya tetap terbaca lewat `adaTransaksiSales` sehingga laporan
+tetap bisa membedakan "belum punya properti" dari "semua sudah terjual".
 
 Semua traversal di laporan memakai `while`, bukan `for`: pointer diinisialisasi
 sebelum loop (`P = L.first`, `C = P->firstChild`, `Tr = T.first`), lalu
@@ -692,7 +698,7 @@ Budi (1002), Citra (1003).
 | 8 | `printAllParent(L)` | cetak 3 sales + `Jumlah Sales : 3` |
 | 9 | `tampilProperti(P->firstChild)` | cetak `P01` milik Andi |
 | 10 | `jualProperti(&L, "1001", "P01", &T)` | `P01` dilepas, `totalPenjualan` Andi bertambah, riwayat `T` bertambah |
-| 11 | `laporanBelumTerjual(L, "1001", "rumah")` | `P01` sudah tidak muncul sebagai belum terjual |
+| 11 | `laporanBelumTerjual(L, T, "1001", "rumah")` | `P01` sudah tidak muncul sebagai belum terjual |
 | 12 | `laporanPropertiTerjual(T)` | `P01` muncul sebagai properti terjual |
 | 13 | `deleteAtParent(&L, "1001")` | `1002 -> 1003`, riwayat `T` tetap ada |
 
