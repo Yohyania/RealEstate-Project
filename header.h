@@ -59,32 +59,30 @@ typedef struct {
 } ListTransaksi;
 
 //////////////////////Fungsi Tampilan////////////////////////////
-void err(char *s);   
-void suc(char *s); 
-void showMenu(); 
-void menuSales();
-void menuProperti();
-void menuLaporan();
+void err(char *s);
+void suc(char *s);
+int menuPanah(char *judul, char *item[], int jumlah);
+int inputHarga(char *prompt, int *harga); // Input harga, 0 = batal (return 0)
 
 //////////////////////Fungsi List////////////////////////////////
-void inisialisasi(ListParent *L); 
-void inisialisasiTransaksi(ListTransaksi *T); 
+void inisialisasi(ListParent *L);
+void inisialisasiTransaksi(ListTransaksi *T);
 bool isEmpty(ListParent L);
 
 //////////////////////Fungsi Parent//////////////////////////////
-bool haveChild(addressParent sales);    
-addressParent alokasiParent(DataParent dataBaru);  
-addressParent findParent(ListParent L, string nipSales); 
-int countParent(ListParent L);    
-void insertFirstParent(ListParent *L, DataParent dataBaru); 
+bool haveChild(addressParent sales);
+addressParent alokasiParent(DataParent dataBaru);
+addressParent findParent(ListParent L, string nipSales);
+int countParent(ListParent L);
+void insertFirstParent(ListParent *L, DataParent dataBaru);
 void insertLastParent(ListParent *L, DataParent dataBaru);
 void insertAfterParent(ListParent *L, string nipSebelum, DataParent dataBaru);
 void updateParent(ListParent *L, string nipSales, DataParent dataBaru);
 void deleteFirstParent(ListParent *L);
 void deleteLastParent(ListParent *L);
 void deleteAtParent(ListParent *L, string nipSales);
-void printParent(addressParent sales); 
-void printAllParent(ListParent L); 
+void printParent(addressParent sales);
+void printAllParent(ListParent L);
 
 //////////////////////Fungsi Child///////////////////////////////
 addressChild alokasiChild(DataChild dataChild);
@@ -94,21 +92,17 @@ void insertFirstChild(ListParent *L, string nipSales, DataChild dataBaru);
 void insertLastChild(ListParent *L, string nipSales, DataChild dataBaru);
 void insertAtChild(ListParent *L, string nipSales, DataChild dataBaru, int input);
 void updateChild(ListParent *L, string nipSales, string nomorProperti, DataChild dataBaru);
-void deleteFirstChild(ListParent *L, string nipsSales);
+void deleteFirstChild(ListParent *L, string nipSales);
 void deleteLastChild(ListParent *L, string nipSales);
 void deleteAtChild(ListParent *L, string nipSales, string nomorProperti);
 void tampilProperti(addressChild C);
 void printSalesDanProperti(ListParent L);
 
 ////////////////////// Laporan Owner & Transaksi ///////////////////////////////
-bool insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru); // Menambah riwayat penjualan
-bool adaTransaksiSales(ListTransaksi T, string nipSales);       // Mengecek riwayat penjualan milik sales
+bool insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru);
 void jualProperti(ListParent *L, string nipSales, string nomorProperti, ListTransaksi *T);
 void pindahProperti(ListParent *L, string nipAsal, string nipTujuan);
 void laporanNamaSales(ListParent L);
-void laporanBelumTerjual(ListParent L, ListTransaksi T, string nipSales, string jenis);
+void laporanBelumTerjual(ListParent L, string nipSales, string jenis);
 void laporanJumlahJenis(ListParent L);
 void laporanPropertiTerjual(ListTransaksi T);
-
-// arrow key
-int menuPanah(char *judul, char *item[], int jumlah);

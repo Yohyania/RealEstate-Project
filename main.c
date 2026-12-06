@@ -21,7 +21,7 @@ int main(int argc, char *argv[]) {
     char *itemUtama[] = {"Sales", "Properti", "Jual Properti", "Laporan Owner", "Exit"};
     char *itemSales[] = {"Tambah Sales", "Ubah Sales", "Hapus Sales", "Lihat Semua Sales", "Kembali"};
     char *itemProperti[] = {"Tambah Properti", "Ubah Properti", "Hapus Properti", "Kembali"};
-    char *itemLaporan[] = {"Daftar Nama Sales", "Properti Belum Terjual per Jenis", "Jumlah Properti Tersedia per Jenis", "Properti Terjual", "Kembali"};
+    char *itemLaporan[] = {"Daftar Nama Sales", "Properti Belum Terjual per Jenis", "Jumlah Properti per Jenis", "Properti Terjual", "Kembali"};
 
     inisialisasi(&L);
     inisialisasiTransaksi(&T);
@@ -103,7 +103,6 @@ int main(int argc, char *argv[]) {
 
                             printf("\n\t--- UBAH SALES ---\n");
                             printAllParent(L);
-                            printf("\n\tJumlah Sales : %d", countParent(L));
                             printf("\n");
 
                             do {
@@ -175,7 +174,6 @@ int main(int argc, char *argv[]) {
 
                             printf("\n\t--- HAPUS SALES ---\n");
                             printAllParent(L);
-                            printf("\n\tJumlah Sales : %d", countParent(L));
                             printf("\n");
 
                             do {
@@ -234,7 +232,6 @@ int main(int argc, char *argv[]) {
                             system("cls");
                             printf("\n\t--- DAFTAR SALES ---");
                             printAllParent(L);
-                            printf("\n\tJumlah Sales : %d", countParent(L));
                             break;
 
                         case 0: // Kembali ke menu utama
@@ -257,7 +254,6 @@ int main(int argc, char *argv[]) {
                         case 1: { /* Tambah Properti */
                             system("cls");
                             bool isValid, batal = false;
-                            string hargaStr;
 
                             printf("\n\t--- TAMBAH PROPERTI ---\n");
                             if (isEmpty(L)) {
@@ -298,8 +294,7 @@ int main(int argc, char *argv[]) {
                                 } else if (findChild(salesDicari->firstChild, dataProperti.nomorProperti) != NULL) {
                                     err("Nomor Properti Sudah Ada");
                                     isValid = false;
-                                }
-                                else if(cekPropertiTerdaftar(L, dataProperti.nomorProperti)){
+                                } else if (cekPropertiTerdaftar(L, dataProperti.nomorProperti)) {
                                     err("Nomor Properti Sudah Terdaftar di Sales Lain");
                                     isValid = false;
                                 }
@@ -340,36 +335,19 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            do {
-                                isValid = true;
-                                printf("Masukkan harga properti (kosongkan untuk batal) : ");
-                                fflush(stdin);
-                                gets(hargaStr);
-                                if (strcmp(hargaStr, "") == 0) {
-                                    batal = true;
-                                } else {
-                                    // Atoi buat mengubah dari string ke int
-                                    dataProperti.harga = atoi(hargaStr);
-                                    if (dataProperti.harga <= 0) {
-                                        err("Harga Harus Berupa Angka Lebih Dari 0");
-                                        isValid = false;
-                                    }
-                                }
-                            } while (!isValid);
-                            if (batal) {
+                            /* harga: ketik 0 untuk batal */
+                            if (!inputHarga("Masukkan harga properti (0 untuk batal) : ", &dataProperti.harga)) {
                                 err("Penambahan Dibatalkan");
                                 break;
                             }
 
                             insertLastChild(&L, nip, dataProperti);
-                            suc("Data Properti Berhasil Dimasukkan");
                             break;
                         }
 
                         case 2: { /* Ubah Properti */
                             system("cls");
                             bool isValid, batal = false;
-                            string hargaStr;
 
                             printf("\n\t--- UBAH PROPERTI ---\n");
                             if (isEmpty(L)) {
@@ -457,22 +435,8 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            do {
-                                isValid = true;
-                                printf("Harga properti baru (kosongkan untuk batal) : ");
-                                fflush(stdin);
-                                gets(hargaStr);
-                                if (strcmp(hargaStr, "") == 0) {
-                                    batal = true;
-                                } else {
-                                    dataPropBaru.harga = atoi(hargaStr);
-                                    if (dataPropBaru.harga <= 0) {
-                                        err("Harga Harus Berupa Angka Lebih Dari 0");
-                                        isValid = false;
-                                    }
-                                }
-                            } while (!isValid);
-                            if (batal) {
+                            /* harga: ketik 0 untuk batal */
+                            if (!inputHarga("Harga properti baru (0 untuk batal) : ", &dataPropBaru.harga)) {
                                 err("Perubahan Dibatalkan");
                                 break;
                             }
@@ -558,13 +522,11 @@ int main(int argc, char *argv[]) {
                 } while (pilihProperti != 0);
                 break;
 
-            case 3: {
+            case 3: { /* JUAL PROPERTI */
+                system("cls");
                 bool isValid, batal = false;
                 string konfirmasi;
-                addressParent pTemp;
-                addressChild cTemp;
 
-                system("cls");
                 printf("\n\t--- Jual Properti ---\n");
                 if (isEmpty(L)) {
                     err("Data sales masih kosong");
@@ -592,7 +554,7 @@ int main(int argc, char *argv[]) {
                 } while (!isValid);
 
                 if (batal) {
-                    err("transaksi dibatalakan");
+                    err("Transaksi dibatalkan");
                     getch();
                     break;
                 }
@@ -633,7 +595,7 @@ int main(int argc, char *argv[]) {
                 printf("\n\t[-] Sales   : %s (%s)", salesDicari->dataParent.nama, salesDicari->dataParent.NIP);
                 printf("\n\t[-] Properti: [%s] %s - %s", propDicari->dataChild.nomorProperti, propDicari->dataChild.jenis,
                        propDicari->dataChild.alamat);
-                printf("\n\t[-] Harga   : Rp %d\n", propDicari->dataChild.harga);
+                printf("\n\t[-] Harga   : Rp %lld\n", propDicari->dataChild.harga);
 
                 do {
                     isValid = true;
@@ -647,10 +609,11 @@ int main(int argc, char *argv[]) {
                 } while (!isValid);
 
                 if (strcmpi(konfirmasi, "n") == 0) {
-                    err("Transaski Penjualan dibatalkan");
+                    err("Transaksi Penjualan dibatalkan");
                 } else {
                     jualProperti(&L, nip, noProp, &T);
-                    printf("\tTotal Penjualan %s sekarang : Rp %d\n", salesDicari->dataParent.nama, salesDicari->dataParent.totalPenjualan);
+                    printf("\tTotal Penjualan %s sekarang : Rp %lld\n", salesDicari->dataParent.nama,
+                           salesDicari->dataParent.totalPenjualan);
                 }
                 getch();
                 break;
@@ -696,6 +659,11 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
+                            if (!haveChild(findParent(L, nip))) {
+                                err("Sales Ini Belum Memiliki Properti");
+                                break;
+                            }
+
                             do {
                                 isValid = true;
                                 printf("\tJenis Properti (rumah/tanah, kosongkan untuk batal) : ");
@@ -713,7 +681,7 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            laporanBelumTerjual(L, T, nip, dataProperti.jenis);
+                            laporanBelumTerjual(L, nip, dataProperti.jenis);
                             break;
                         }
                         case 3: {
