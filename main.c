@@ -348,6 +348,7 @@ int main(int argc, char *argv[]) {
                                 if (strcmp(hargaStr, "") == 0) {
                                     batal = true;
                                 } else {
+                                    // Atoi buat mengubah dari string ke int
                                     dataProperti.harga = atoi(hargaStr);
                                     if (dataProperti.harga <= 0) {
                                         err("Harga Harus Berupa Angka Lebih Dari 0");
@@ -361,6 +362,7 @@ int main(int argc, char *argv[]) {
                             }
 
                             insertLastChild(&L, nip, dataProperti);
+                            suc("Data Properti Berhasil Dimasukkan");
                             break;
                         }
 
@@ -562,6 +564,7 @@ int main(int argc, char *argv[]) {
                 addressParent pTemp;
                 addressChild cTemp;
 
+                system("cls");
                 printf("\n\t--- Jual Properti ---\n");
                 if (isEmpty(L)) {
                     err("Data sales masih kosong");
@@ -659,10 +662,12 @@ int main(int argc, char *argv[]) {
 
                     switch (pilihLaporan) {
                         case 1: {
+                            system("cls");
                             laporanNamaSales(L);
                             break;
                         }
                         case 2: {
+                            system("cls");
                             bool isValid, batal = false;
 
                             if (isEmpty(L)) {
@@ -712,10 +717,12 @@ int main(int argc, char *argv[]) {
                             break;
                         }
                         case 3: {
+                            system("cls");
                             laporanJumlahJenis(L);
                             break;
                         }
                         case 4: {
+                            system("cls");
                             laporanPropertiTerjual(T);
                             break;
                         }
