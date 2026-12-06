@@ -72,7 +72,8 @@ Pemeriksaan lanjutan:
 8. Opsional: pisahkan implementasi fungsi properti dan laporan ke properti.c dan laporan.c jika struktur file tersebut diwajibkan. Jika tidak diwajibkan, implementasi yang berada di source.c tetap dapat digunakan.
 
 Tambahan
-// Penjelasan InsertLastParent Rekursif
+==================== Penjelasan InsertLastParent Rekursif ==================
+
 Fungsi insertLastParent menerima parameter ListParent*, sedangkan L->first->nextParent hanya bertipe addressParent. Karena itu, pointer ke node berikutnya tidak bisa langsung dikirim sebagai parameter fungsi. Variabel temp digunakan sebagai pembungkus sementara bertipe ListParent; temp bukan salinan node, hanya menyimpan pointer ke bagian list berikutnya.
 
 Alur tiga baris berikut:
@@ -85,9 +86,16 @@ Alur tiga baris berikut:
 2. insertLastParent(&temp, dataBaru) memanggil fungsi secara rekursif untuk menelusuri bagian list tersebut. Saat mencapai list kosong, insertFirstParent menambahkan sales baru.
 3. Setelah rekursi selesai, L->first->nextParent = temp.first menyambungkan kembali node saat ini dengan bagian list yang sudah diproses.
 
-Contoh: jika list awal A -> B -> NULL, pemanggilan pertama membuat temp menunjuk ke B. Rekursi berlanjut hingga menemukan NULL dan menambahkan C. Saat rekursi kembali, B tersambung ke C, lalu A tetap tersambung ke B. Hasil akhirnya A -> B -> C -> NULL.
+Contoh: list awal A -> B -> NULL, lalu menambahkan C.
 
-// Penjelasan DeleteLastParent Rekursif
+Level 1: L = [A -> B]   temp = [B]
+Level 2: L = [B]        temp = []
+Level 3: L = []         insertFirstParent menambahkan C
+Kembali Level 2: B.nextParent = temp.first (C), jadi B -> C
+Kembali Level 1: A.nextParent = temp.first (B), jadi A -> B -> C
+Hasil akhir: A -> B -> C -> NULL.
+
+======================= Penjelasan DeleteLastParent Rekursif ========================
 deleteLastParent menggunakan temp untuk membungkus sisa list, karena fungsi menerima parameter ListParent*. temp.first menunjuk ke node setelah node saat ini. Fungsi lalu memanggil dirinya sendiri untuk bergerak menuju node terakhir.
 
     temp.first = L->first->nextParent;
@@ -96,4 +104,60 @@ deleteLastParent menggunakan temp untuk membungkus sisa list, karena fungsi mene
 
 Saat rekursi mencapai satu node terakhir, fungsi memanggil deleteFirstParent untuk menghapusnya. Setelah itu, pemanggilan rekursif kembali ke node-node sebelumnya dan menyambungkan ulang nextParent. Jika penghapusan ditolak karena sales terakhir masih memiliki properti, temp.first tidak berubah sehingga hubungan antar-node tetap utuh.
 
-Contoh: list A -> B -> C -> NULL. Rekursi bergerak dari A ke B lalu C. C dihapus, kemudian B->nextParent diubah menjadi NULL. A tetap menunjuk ke B. Hasil akhirnya A -> B -> NULL.
+Contoh: list awal A -> B -> C -> NULL, lalu menghapus node terakhir.
+
+Level 1: L = [A -> B -> C]   temp = [B -> C]
+Level 2: L = [B -> C]        temp = [C]
+Level 3: L = [C]             deleteFirstParent menghapus C, sehingga L = []
+Kembali Level 2: B.nextParent = temp.first (NULL), jadi B -> NULL
+Kembali Level 1: A.nextParent = temp.first (B), jadi A -> B -> NULL
+Hasil akhir: A -> B -> NULL.
+
+===================== Penjelasan Print Sales dan Properti Rekursif =======================
+
+Fungsi printSalesDanProperti menampilkan daftar sales secara rekursif. Jika ListParent kosong, fungsi langsung return sebagai kasus dasar. Jika tidak kosong, fungsi mencetak sales pertama, lalu memanggil tampilProperti untuk menampilkan properti milik sales tersebut.
+
+Setelah itu, temp.first diisi dengan pointer ke sales berikutnya. Pemanggilan printSalesDanProperti(temp) melanjutkan proses ke sales berikutnya. Ketika tidak ada sales lagi, pemanggilan mencapai ListParent kosong dan berhenti.
+
+Fungsi tampilProperti juga rekursif. Selama pointer C tidak NULL, fungsi mencetak properti saat ini lalu memanggil dirinya dengan C->nextChild. Saat mencapai NULL, fungsi selesai. Dengan demikian, setiap sales dicetak bersama seluruh propertinya sebelum beralih ke sales berikutnya.
+
+Contoh: Sales A memiliki properti P1 -> P2, lalu diikuti Sales B.
+
+Level 1 (sales): L = [A -> B]   cetak Sales A dan propertinya
+  Level 1 (properti A): C = [P1 -> P2]   cetak P1
+  Level 2 (properti A): C = [P2]         cetak P2
+  Level 3 (properti A): C = NULL         berhenti
+Level 2 (sales): L = [B]        cetak Sales B dan propertinya
+Level 3 (sales): L = []         berhenti
+
+Urutan cetak: Sales A -> properti P1 -> properti P2 -> Sales B -> properti milik B.
+
+=================== Penjelasan InsertLastChild Rekursif ====================
+
+insertLastChild mencari sales berdasarkan NIP terlebih dahulu. Jika sales tidak ditemukan, fungsi menampilkan error. Jika sales belum memiliki properti, fungsi memanggil insertFirstChild. Karena list child masih kosong, properti yang dimasukkan di awal sekaligus menjadi properti terakhir.
+
+Jika sudah ada properti, temp menyimpan child pertama. Pointer firstChild sales sementara digeser ke child berikutnya, lalu insertLastChild dipanggil lagi untuk menelusuri sisa list. Saat mencapai list child kosong, insertFirstChild menambahkan properti baru. Setelah rekursi kembali, temp->nextChild disambungkan ke sisa list dan firstChild sales dipulihkan ke node semula.
+
+Contoh: daftar properti sales awal A -> B -> NULL, lalu menambahkan C.
+
+Level 1: P.firstChild = [A -> B]   temp = A, P.firstChild menjadi [B]
+Level 2: P.firstChild = [B]        temp = B, P.firstChild menjadi []
+Level 3: P.firstChild = []         insertFirstChild menambahkan C
+Kembali Level 2: B.nextChild = P.firstChild (C), jadi B -> C
+Kembali Level 1: A.nextChild = P.firstChild (B -> C), jadi A -> B -> C
+Hasil akhir: A -> B -> C -> NULL.
+
+================== Penjelasan DeleteLastChild Rekursif ====================
+
+deleteLastChild juga mencari sales berdasarkan NIP. Jika sales tidak ditemukan atau tidak memiliki properti, fungsi menampilkan error. Jika hanya ada satu properti, fungsi memanggil deleteFirstChild untuk menghapusnya, karena properti pertama sekaligus merupakan properti terakhir.
+
+Jika terdapat lebih dari satu properti, fungsi menyimpan child pertama ke temp dan menggeser firstChild ke node berikutnya. Fungsi memanggil dirinya lagi sampai tersisa satu properti, lalu deleteFirstChild menghapus node tersebut. Saat rekursi kembali, temp->nextChild disambungkan ke sisa list dan firstChild dipulihkan.
+
+Contoh: daftar properti sales awal A -> B -> C -> NULL, lalu menghapus properti terakhir.
+
+Level 1: P.firstChild = [A -> B -> C]   temp = A, P.firstChild menjadi [B -> C]
+Level 2: P.firstChild = [B -> C]        temp = B, P.firstChild menjadi [C]
+Level 3: P.firstChild = [C]             deleteFirstChild menghapus C, sehingga menjadi []
+Kembali Level 2: B.nextChild = P.firstChild (NULL), jadi B -> NULL
+Kembali Level 1: A.nextChild = P.firstChild (B -> NULL), jadi A -> B -> NULL
+Hasil akhir: A -> B -> NULL.
