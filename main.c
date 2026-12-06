@@ -7,6 +7,7 @@ int main(int argc, char *argv[]) {
     3. Petrus Leonidas Cokrodiharjo (250713182)
     4. Yosef Kelfian Pambut (250713171)
     */
+    int i,j;
     ListParent L;
     ListTransaksi T;
     addressParent salesDicari;
@@ -670,7 +671,7 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            printf("\n\t--- PROPERTI BELUM TERJUAL ---\n");
+                            printf("\n\t\t--- DAFTAR PROPERTI BELUM TERJUAL ---\n");
                             printSalesDanProperti(L);
                             printf("\n");
 
@@ -716,7 +717,7 @@ int main(int argc, char *argv[]) {
                             break;
                         }
                         case 4: {
-                            laporanPropertiTerjual(T);
+                            laporanTotalPenjualan(T);
                             break;
                         }
                         case 0: {

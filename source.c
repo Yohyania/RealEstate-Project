@@ -61,8 +61,8 @@ void menuLaporan() {
     printf("\n\t========================================");
     printf("\n\t\t[1] Daftar Nama Sales");
     printf("\n\t\t[2] Properti Belum Terjual per Jenis"); // sales tertentu
-    printf("\n\t\t[3] Jumlah Properti Tersedia per Jenis");
-    printf("\n\t\t[4] Properti Terjual");
+    printf("\n\t\t[3] Jumlah Properti per Jenis");
+    printf("\n\t\t[4] Total Penjualan");
     printf("\n\t\t[0] Kembali");
     printf("\n\t\t>>> ");
 }
@@ -679,7 +679,7 @@ void laporanNamaSales(ListParent L) {
         return;
     }
 
-    printf("\n\t--- DAFTAR NAMA SALES ---");
+    printf("\n\t\t--- DAFTAR NAMA SALES ---");
     P = L.first;
     while (P != NULL) {
         jumlahProperti = 0;
@@ -689,11 +689,13 @@ void laporanNamaSales(ListParent L) {
             C = C->nextChild;
         }
 
-        printf("\n\n\t[%d] NIP             : %s", nomor, P->dataParent.NIP);
-        printf("\n\t    Nama            : %s", P->dataParent.nama);
-        printf("\n\t    Nomor Telepon   : %s", P->dataParent.nomorTelpon);
-        printf("\n\t    Total Penjualan : Rp %d", P->dataParent.totalPenjualan);
-        printf("\n\t    Properti Belum Terjual : %d", jumlahProperti);
+        printf("\n\n\t[-] Sales %d", nomor);
+        printf("\n\t\tNIP                    : %s", P->dataParent.NIP);
+        printf("\n\t\tNama                   : %s", P->dataParent.nama);
+        printf("\n\t\tNomor Telepon          : %s", P->dataParent.nomorTelpon);
+        printf("\n\t\tTotal Penjualan        : Rp %d", P->dataParent.totalPenjualan);
+        printf("\n\t\tProperti Belum Terjual : %d", jumlahProperti);
+        printf("\n\t");
 
         nomor++;
         P = P->nextParent;
@@ -704,7 +706,7 @@ void laporanNamaSales(ListParent L) {
 void laporanBelumTerjual(ListParent L, ListTransaksi T, string nipSales, string jenis) {
     addressParent P;
     addressChild C;
-    int jumlah = 0, totalHarga = 0;
+    int jumlah = 0, totalHarga = 0, nomor = 1;
 
     P = findParent(L, nipSales);
     if (P == NULL) {
@@ -712,20 +714,24 @@ void laporanBelumTerjual(ListParent L, ListTransaksi T, string nipSales, string 
         return;
     }
 
-    printf("\n\t--- PROPERTI (%s) MILIK %s BELUM TERJUAL ---", jenis, P->dataParent.nama);
+    printf("\n\t--- PROPERTI (%s) MILIK %s YANG BELUM TERJUAL ---", jenis, P->dataParent.nama);
 
     C = P->firstChild;
     while (C != NULL) {
         if (strcmpi(C->dataChild.jenis, jenis) == 0) {
-            printf("\n\n\t[-] %s | %s | Rp %d", C->dataChild.nomorProperti, C->dataChild.alamat, C->dataChild.harga);
+
+            printf("\n\t[%d] Id        : %s", nomor, C->dataChild.nomorProperti);
+            printf("\n\t    Alamat    : %s", C->dataChild.alamat);
+            printf("\n\t    Harga     : Rp %d", C->dataChild.harga);
             jumlah++;
             totalHarga += C->dataChild.harga;
+            nomor++;
         }
         C = C->nextChild;
     }
 
     printf("\n\n\tJumlah Properti %s Belum Terjual : %d", jenis, jumlah);
-    printf("\n\tTotal Harga         : Rp %d", totalHarga);
+    printf("\n\tTotal Harga                      : Rp %d", totalHarga);
 
     /* Bedakan alasan kosong: belum punya properti, semua sudah terjual,
        atau punya properti tetapi tidak ada yang berjenis ini */
@@ -746,14 +752,14 @@ void laporanJumlahJenis(ListParent L) {
     addressParent P;
     addressChild C;
     int totalTanah = 0, totalRumah = 0;
-    int tanah, rumah;
+    int tanah, rumah, nomor = 1;
 
     if (isEmpty(L)) {
         err("Data Sales Masih Kosong");
         return;
     }
 
-    printf("\n\t--- JUMLAH PROPERTI TERSEDIA (BELUM TERJUAL) PER JENIS ---");
+    printf("\n\t--- JUMLAH PROPERTI PER JENIS ---");
     P = L.first;
     while (P != NULL) {
         tanah = 0;
@@ -767,22 +773,27 @@ void laporanJumlahJenis(ListParent L) {
             C = C->nextChild;
         }
 
-        printf("\n\n\t[-] %s (%s) : Tanah = %d | Rumah = %d | Total = %d", P->dataParent.nama, P->dataParent.NIP, tanah, rumah, tanah + rumah);
+        printf("\n\n\t---[%d]---", nomor);
+        printf("\n\tNama  : %s", P->dataParent.nama);
+        printf("\n\tTanah : %d", tanah);
+        printf("\n\tRumah : %d", rumah);
+        printf("\n\tTotal : %d", tanah + rumah);
 
         totalTanah += tanah;
         totalRumah += rumah;
         P = P->nextParent;
+        nomor++;
     }
 
-    printf("\n\n\t=== TOTAL PROPERTI TERSEDIA SEMUA SALES ===");
+    printf("\n\n\t=== TOTAL PROPERTI SEMUA SALES ===");
     printf("\n\t[-] Tanah : %d", totalTanah);
     printf("\n\t[-] Rumah : %d", totalRumah);
     printf("\n\t[-] Total : %d\n", totalTanah + totalRumah);
 }
 
-void laporanPropertiTerjual(ListTransaksi T) {
+void laporanTotalPenjualan(ListTransaksi T) {
     addressTransaksi Tr;
-    int jumlah = 0, totalHarga = 0;
+    int jumlah = 0, totalHarga = 0, nomor = 1;
 
     if (T.first == NULL) {
         err("Belum Ada Properti yang Terjual");
@@ -793,14 +804,17 @@ void laporanPropertiTerjual(ListTransaksi T) {
 
     Tr = T.first;
     while (Tr != NULL) {
-        printf("\n\t[-] [%s] %s | %s | Rp %d", Tr->dataTransaksi.nomorProperti, Tr->dataTransaksi.jenis, Tr->dataTransaksi.alamat,
-               Tr->dataTransaksi.harga);
-        printf("\n\t    Sales: %s (%s)", Tr->dataTransaksi.namaSales, Tr->dataTransaksi.nipSales);
+        printf("\n\n\t[%d] ID      : %s ", nomor, Tr->dataTransaksi.nomorProperti);
+        printf("\n\t    Jenis   : %s ", Tr->dataTransaksi.jenis);
+        printf("\n\t    Alamat  : %s ", Tr->dataTransaksi.alamat);
+        printf("\n\t    Harga   : Rp %d ", Tr->dataTransaksi.harga);
+        printf("\n\t    Sales   : %s (%s)", Tr->dataTransaksi.namaSales, Tr->dataTransaksi.nipSales);
         jumlah++;
         totalHarga += Tr->dataTransaksi.harga;
         Tr = Tr->nextTransaksi;
+        nomor++;
     }
 
-    printf("\n\n\tJumlah Properti Terjual : %d", jumlah);
-    printf("\n\tTotal Harga Terjual     : Rp %d\n", totalHarga);
+    printf("\n\n\tJumlah Properti Terjual  : %d", jumlah);
+    printf("\n\tTotal Harga Penjualan    : Rp %d\n", totalHarga);
 }
