@@ -59,32 +59,32 @@ typedef struct {
 } ListTransaksi;
 
 //////////////////////Fungsi Tampilan////////////////////////////
-void err(char *s);   
-void suc(char *s); 
-void showMenu(); 
+void err(char *s);
+void suc(char *s);
+void showMenu();
 void menuSales();
 void menuProperti();
 void menuLaporan();
 
 //////////////////////Fungsi List////////////////////////////////
-void inisialisasi(ListParent *L); 
-void inisialisasiTransaksi(ListTransaksi *T); 
+void inisialisasi(ListParent *L);
+void inisialisasiTransaksi(ListTransaksi *T);
 bool isEmpty(ListParent L);
 
 //////////////////////Fungsi Parent//////////////////////////////
-bool haveChild(addressParent sales);    
-addressParent alokasiParent(DataParent dataBaru);  
-addressParent findParent(ListParent L, string nipSales); 
-int countParent(ListParent L);    
-void insertFirstParent(ListParent *L, DataParent dataBaru); 
+bool haveChild(addressParent sales);
+addressParent alokasiParent(DataParent dataBaru);
+addressParent findParent(ListParent L, string nipSales);
+int countParent(ListParent L);
+void insertFirstParent(ListParent *L, DataParent dataBaru);
 void insertLastParent(ListParent *L, DataParent dataBaru);
 void insertAfterParent(ListParent *L, string nipSebelum, DataParent dataBaru);
 void updateParent(ListParent *L, string nipSales, DataParent dataBaru);
 void deleteFirstParent(ListParent *L);
 void deleteLastParent(ListParent *L);
 void deleteAtParent(ListParent *L, string nipSales);
-void printParent(addressParent sales); 
-void printAllParent(ListParent L); 
+void printParent(addressParent sales);
+void printAllParent(ListParent L);
 
 //////////////////////Fungsi Child///////////////////////////////
 addressChild alokasiChild(DataChild dataChild);
@@ -108,7 +108,7 @@ void pindahProperti(ListParent *L, string nipAsal, string nipTujuan);
 void laporanNamaSales(ListParent L);
 void laporanBelumTerjual(ListParent L, ListTransaksi T, string nipSales, string jenis);
 void laporanJumlahJenis(ListParent L);
-void laporanPropertiTerjual(ListTransaksi T);
+void laporanTotalPenjualan(ListTransaksi T);
 
 // arrow key
 int menuPanah(char *judul, char *item[], int jumlah);
