@@ -21,7 +21,7 @@ int main(int argc, char *argv[]) {
     char *itemUtama[] = {"Sales", "Properti", "Jual Properti", "Laporan Owner", "Exit"};
     char *itemSales[] = {"Tambah Sales", "Ubah Sales", "Hapus Sales", "Lihat Semua Sales", "Kembali"};
     char *itemProperti[] = {"Tambah Properti", "Ubah Properti", "Hapus Properti", "Kembali"};
-    char *itemLaporan[] = {"Daftar Nama Sales", "Properti Belum Terjual per Jenis", "Jumlah Properti per Jenis", "Properti Terjual", "Kembali"};
+    char *itemLaporan[] = {"Daftar Nama Sales", "Properti Belum Terjual per Jenis", "Jumlah Properti Tersedia per Jenis", "Properti Terjual", "Kembali"};
 
     inisialisasi(&L);
     inisialisasiTransaksi(&T);
@@ -103,6 +103,7 @@ int main(int argc, char *argv[]) {
 
                             printf("\n\t--- UBAH SALES ---\n");
                             printAllParent(L);
+                            printf("\n\tJumlah Sales : %d", countParent(L));
                             printf("\n");
 
                             do {
@@ -174,6 +175,7 @@ int main(int argc, char *argv[]) {
 
                             printf("\n\t--- HAPUS SALES ---\n");
                             printAllParent(L);
+                            printf("\n\tJumlah Sales : %d", countParent(L));
                             printf("\n");
 
                             do {
@@ -232,6 +234,7 @@ int main(int argc, char *argv[]) {
                             system("cls");
                             printf("\n\t--- DAFTAR SALES ---");
                             printAllParent(L);
+                            printf("\n\tJumlah Sales : %d", countParent(L));
                             break;
 
                         case 0: // Kembali ke menu utama
@@ -523,10 +526,10 @@ int main(int argc, char *argv[]) {
                 break;
 
             case 3: { /* JUAL PROPERTI */
-                system("cls");
                 bool isValid, batal = false;
                 string konfirmasi;
 
+                system("cls");
                 printf("\n\t--- Jual Properti ---\n");
                 if (isEmpty(L)) {
                     err("Data sales masih kosong");
@@ -595,7 +598,7 @@ int main(int argc, char *argv[]) {
                 printf("\n\t[-] Sales   : %s (%s)", salesDicari->dataParent.nama, salesDicari->dataParent.NIP);
                 printf("\n\t[-] Properti: [%s] %s - %s", propDicari->dataChild.nomorProperti, propDicari->dataChild.jenis,
                        propDicari->dataChild.alamat);
-                printf("\n\t[-] Harga   : Rp %lld\n", propDicari->dataChild.harga);
+                printf("\n\t[-] Harga   : Rp %d\n", propDicari->dataChild.harga);
 
                 do {
                     isValid = true;
@@ -612,7 +615,7 @@ int main(int argc, char *argv[]) {
                     err("Transaksi Penjualan dibatalkan");
                 } else {
                     jualProperti(&L, nip, noProp, &T);
-                    printf("\tTotal Penjualan %s sekarang : Rp %lld\n", salesDicari->dataParent.nama,
+                    printf("\tTotal Penjualan %s sekarang : Rp %d\n", salesDicari->dataParent.nama,
                            salesDicari->dataParent.totalPenjualan);
                 }
                 getch();
@@ -638,7 +641,7 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            printf("\n\t--- PROPERTI BELUM TERJUAL ---\n");
+                            printf("\n\t\t--- DAFTAR PROPERTI BELUM TERJUAL ---\n");
                             printSalesDanProperti(L);
                             printf("\n");
 
@@ -659,11 +662,6 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            if (!haveChild(findParent(L, nip))) {
-                                err("Sales Ini Belum Memiliki Properti");
-                                break;
-                            }
-
                             do {
                                 isValid = true;
                                 printf("\tJenis Properti (rumah/tanah, kosongkan untuk batal) : ");
@@ -681,7 +679,7 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
 
-                            laporanBelumTerjual(L, nip, dataProperti.jenis);
+                            laporanBelumTerjual(L, T, nip, dataProperti.jenis);
                             break;
                         }
                         case 3: {
@@ -691,7 +689,7 @@ int main(int argc, char *argv[]) {
                         }
                         case 4: {
                             system("cls");
-                            laporanPropertiTerjual(T);
+                            laporanTotalPenjualan(T);
                             break;
                         }
                         case 0: {

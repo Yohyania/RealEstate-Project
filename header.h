@@ -61,8 +61,11 @@ typedef struct {
 //////////////////////Fungsi Tampilan////////////////////////////
 void err(char *s);
 void suc(char *s);
-int menuPanah(char *judul, char *item[], int jumlah);
-int inputHarga(char *prompt, int *harga); // Input harga, 0 = batal (return 0)
+int inputHarga(char *prompt, int *harga);
+void showMenu();
+void menuSales();
+void menuProperti();
+void menuLaporan();
 
 //////////////////////Fungsi List////////////////////////////////
 void inisialisasi(ListParent *L);
@@ -92,17 +95,21 @@ void insertFirstChild(ListParent *L, string nipSales, DataChild dataBaru);
 void insertLastChild(ListParent *L, string nipSales, DataChild dataBaru);
 void insertAtChild(ListParent *L, string nipSales, DataChild dataBaru, int input);
 void updateChild(ListParent *L, string nipSales, string nomorProperti, DataChild dataBaru);
-void deleteFirstChild(ListParent *L, string nipSales);
+void deleteFirstChild(ListParent *L, string nipsSales);
 void deleteLastChild(ListParent *L, string nipSales);
 void deleteAtChild(ListParent *L, string nipSales, string nomorProperti);
 void tampilProperti(addressChild C);
 void printSalesDanProperti(ListParent L);
 
 ////////////////////// Laporan Owner & Transaksi ///////////////////////////////
-bool insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru);
+bool insertTransaksi(ListTransaksi *T, DataTransaksi dataBaru); // Menambah riwayat penjualan
+bool adaTransaksiSales(ListTransaksi T, string nipSales);       // Mengecek riwayat penjualan milik sales
 void jualProperti(ListParent *L, string nipSales, string nomorProperti, ListTransaksi *T);
 void pindahProperti(ListParent *L, string nipAsal, string nipTujuan);
 void laporanNamaSales(ListParent L);
-void laporanBelumTerjual(ListParent L, string nipSales, string jenis);
+void laporanBelumTerjual(ListParent L, ListTransaksi T, string nipSales, string jenis);
 void laporanJumlahJenis(ListParent L);
-void laporanPropertiTerjual(ListTransaksi T);
+void laporanTotalPenjualan(ListTransaksi T);
+
+// arrow key
+int menuPanah(char *judul, char *item[], int jumlah);
