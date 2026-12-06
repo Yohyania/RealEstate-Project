@@ -127,7 +127,7 @@ main()
  |   char *itemSales[]    = {Tambah Sales, Ubah Sales, Hapus Sales, Lihat Semua Sales, Kembali}
  |   char *itemProperti[] = {Tambah Properti, Ubah Properti, Hapus Properti, Kembali}
  |   char *itemLaporan[]  = {Daftar Nama Sales, Properti Belum Terjual per Jenis,
- |                           Jumlah Properti per Jenis, Properti Terjual, Kembali}
+ |                           Jumlah Properti Tersedia per Jenis, Properti Terjual, Kembali}
  |
  +-- inisialisasi(&L)                     -> L.first = NULL
   +-- inisialisasiTransaksi(&T)            -> T.first = NULL

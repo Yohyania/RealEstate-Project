@@ -21,7 +21,7 @@ int main(int argc, char *argv[]) {
     char *itemUtama[] = {"Sales", "Properti", "Jual Properti", "Laporan Owner", "Exit"};
     char *itemSales[] = {"Tambah Sales", "Ubah Sales", "Hapus Sales", "Lihat Semua Sales", "Kembali"};
     char *itemProperti[] = {"Tambah Properti", "Ubah Properti", "Hapus Properti", "Kembali"};
-    char *itemLaporan[] = {"Daftar Nama Sales", "Properti Belum Terjual per Jenis", "Jumlah Properti per Jenis", "Properti Terjual", "Kembali"};
+    char *itemLaporan[] = {"Daftar Nama Sales", "Properti Belum Terjual per Jenis", "Jumlah Properti Tersedia per Jenis", "Properti Terjual", "Kembali"};
 
     inisialisasi(&L);
     inisialisasiTransaksi(&T);
