@@ -153,15 +153,10 @@ addressParent findParent(ListParent L, string nipSales) {
 }
 
 int countParent(ListParent L) {
-    addressParent salesSekarang;
-    int jumlahSales = 0;
-
-    salesSekarang = L.first;
-    while (salesSekarang != NULL) {
-        jumlahSales++;
-        salesSekarang = salesSekarang->nextParent;
+    if(!isEmpty(L)){
+        return 1 + countParent((ListParent){L.first->nextParent});
     }
-    return jumlahSales;
+    return 0;
 }
 
 void insertFirstParent(ListParent *L, DataParent dataBaru) {
@@ -183,28 +178,18 @@ void insertFirstParent(ListParent *L, DataParent dataBaru) {
 }
 
 void insertLastParent(ListParent *L, DataParent dataBaru) {
-    addressParent salesBaru, salesTerakhir;
-
+    ListParent temp;
     if (findParent(*L, dataBaru.NIP) != NULL) {
         err("NIP Sales Sudah Terdaftar");
         return;
     }
-
-    salesBaru = alokasiParent(dataBaru);
-    if (salesBaru == NULL)
+    if(isEmpty(*L)){
+        insertFirstParent(L, dataBaru);
         return;
-
-    if (isEmpty(*L)) {
-        L->first = salesBaru;
-    } else {
-        salesTerakhir = L->first;
-        while (salesTerakhir->nextParent != NULL) {
-            salesTerakhir = salesTerakhir->nextParent;
-        }
-        salesTerakhir->nextParent = salesBaru;
     }
-
-    suc("Data Sales Berhasil Dimasukkan");
+    temp.first = L->first->nextParent;
+    insertLastParent(&temp, dataBaru);
+    L->first->nextParent = temp.first;
 }
 
 void insertAfterParent(ListParent *L, string nipSebelum, DataParent dataBaru) {
@@ -278,37 +263,23 @@ void deleteFirstParent(ListParent *L) {
     L->first = salesHapus->nextParent;
     free(salesHapus);
 
-    suc("Data Sales Pertama Berhasil Dihapus");
+    suc("Data Sales Berhasil Dihapus");
 }
 
 void deleteLastParent(ListParent *L) {
-    addressParent salesSebelumnya, salesHapus;
-
+    ListParent temp;
     if (isEmpty(*L)) {
         err("Data Sales Masih Kosong");
         return;
     }
-
     if (L->first->nextParent == NULL) {
         deleteFirstParent(L);
         return;
     }
-
-    salesSebelumnya = L->first;
-    while (salesSebelumnya->nextParent->nextParent != NULL) {
-        salesSebelumnya = salesSebelumnya->nextParent;
-    }
-
-    salesHapus = salesSebelumnya->nextParent;
-    if (haveChild(salesHapus)) {
-        err("Sales Masih Memiliki Properti, Alihkan Properti Terlebih Dahulu");
-        return;
-    }
-
-    salesSebelumnya->nextParent = NULL;
-    free(salesHapus);
-
-    suc("Data Sales Terakhir Berhasil Dihapus");
+    // Pakai prinsip yang sama kaya insertLastParent
+    temp.first = L->first->nextParent;
+    deleteLastParent(&temp);
+    L->first->nextParent = temp.first;
 }
 
 void deleteAtParent(ListParent *L, string nipSales) {
@@ -355,20 +326,14 @@ void printParent(addressParent sales) {
 }
 
 void printAllParent(ListParent L) {
-    addressParent salesSekarang;
-
     if (isEmpty(L)) {
         err("Data Sales Masih Kosong");
         return;
     }
-
-    salesSekarang = L.first;
-    while (salesSekarang != NULL) {
-        printParent(salesSekarang);
-        printf("\n");
-        salesSekarang = salesSekarang->nextParent;
+    printParent(L.first);
+    if(L.first->nextParent != NULL){
+        printAllParent((ListParent){L.first->nextParent});
     }
-    printf("\n\tJumlah Sales : %d", countParent(L));
 }
 
 //////////////CHILD/////////////////////////

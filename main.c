@@ -103,6 +103,7 @@ int main(int argc, char *argv[]) {
 
                             printf("\n\t--- UBAH SALES ---\n");
                             printAllParent(L);
+                            printf("\n\tJumlah Sales : %d", countParent(L));
                             printf("\n");
 
                             do {
@@ -174,6 +175,7 @@ int main(int argc, char *argv[]) {
 
                             printf("\n\t--- HAPUS SALES ---\n");
                             printAllParent(L);
+                            printf("\n\tJumlah Sales : %d", countParent(L));
                             printf("\n");
 
                             do {
@@ -232,6 +234,7 @@ int main(int argc, char *argv[]) {
                             system("cls");
                             printf("\n\t--- DAFTAR SALES ---");
                             printAllParent(L);
+                            printf("\n\tJumlah Sales : %d", countParent(L));
                             break;
 
                         case 0: // Kembali ke menu utama

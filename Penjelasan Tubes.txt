@@ -71,3 +71,29 @@ Pemeriksaan lanjutan:
 7. Uji kasus penting: nomor properti duplikat, harga bukan angka, CRUD sales dan properti, transaksi berhasil atau dibatalkan, laporan saat data kosong, dan pemindahan gagal saat sales dihapus.
 8. Opsional: pisahkan implementasi fungsi properti dan laporan ke properti.c dan laporan.c jika struktur file tersebut diwajibkan. Jika tidak diwajibkan, implementasi yang berada di source.c tetap dapat digunakan.
 
+Tambahan
+// Penjelasan InsertLastParent Rekursif
+Fungsi insertLastParent menerima parameter ListParent*, sedangkan L->first->nextParent hanya bertipe addressParent. Karena itu, pointer ke node berikutnya tidak bisa langsung dikirim sebagai parameter fungsi. Variabel temp digunakan sebagai pembungkus sementara bertipe ListParent; temp bukan salinan node, hanya menyimpan pointer ke bagian list berikutnya.
+
+Alur tiga baris berikut:
+
+    temp.first = L->first->nextParent;
+    insertLastParent(&temp, dataBaru);
+    L->first->nextParent = temp.first;
+
+1. temp.first = L->first->nextParent membuat temp menunjuk ke node setelah node saat ini.
+2. insertLastParent(&temp, dataBaru) memanggil fungsi secara rekursif untuk menelusuri bagian list tersebut. Saat mencapai list kosong, insertFirstParent menambahkan sales baru.
+3. Setelah rekursi selesai, L->first->nextParent = temp.first menyambungkan kembali node saat ini dengan bagian list yang sudah diproses.
+
+Contoh: jika list awal A -> B -> NULL, pemanggilan pertama membuat temp menunjuk ke B. Rekursi berlanjut hingga menemukan NULL dan menambahkan C. Saat rekursi kembali, B tersambung ke C, lalu A tetap tersambung ke B. Hasil akhirnya A -> B -> C -> NULL.
+
+// Penjelasan DeleteLastParent Rekursif
+deleteLastParent menggunakan temp untuk membungkus sisa list, karena fungsi menerima parameter ListParent*. temp.first menunjuk ke node setelah node saat ini. Fungsi lalu memanggil dirinya sendiri untuk bergerak menuju node terakhir.
+
+    temp.first = L->first->nextParent;
+    deleteLastParent(&temp);
+    L->first->nextParent = temp.first;
+
+Saat rekursi mencapai satu node terakhir, fungsi memanggil deleteFirstParent untuk menghapusnya. Setelah itu, pemanggilan rekursif kembali ke node-node sebelumnya dan menyambungkan ulang nextParent. Jika penghapusan ditolak karena sales terakhir masih memiliki properti, temp.first tidak berubah sehingga hubungan antar-node tetap utuh.
+
+Contoh: list A -> B -> C -> NULL. Rekursi bergerak dari A ke B lalu C. C dihapus, kemudian B->nextParent diubah menjadi NULL. A tetap menunjuk ke B. Hasil akhirnya A -> B -> NULL.
